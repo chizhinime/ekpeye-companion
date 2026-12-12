@@ -1,2 +1,11 @@
+[project]
+name = "ekpeye-companion"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.110",
+  "pydantic>=2.6",
+]
+
 [tool.vercel]
 entrypoint = "backend.main:app"
