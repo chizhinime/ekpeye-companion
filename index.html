@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#064734">
+  <title>Ekpeye Companion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">E</div>
+    <div><strong>Ekpeye Companion</strong><small>Your patient language partner</small></div>
+    <span class="status">MVP</span>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">YOUR DAILY PRACTICE</p>
+      <h1>Let's learn to <em>speak</em> Ekpeye.</h1>
+      <p>Tell me what you want to say. I'll help you find a verified Ekpeye expression, understand it and practise it.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>Conversation practice</h2><p>Speak in English for now; practise the Ekpeye phrase you learn.</p></div>
+        <span class="live-dot">● Ready</span>
+      </div>
+      <div id="messages" class="messages" aria-live="polite">
+        <article class="bubble assistant">
+          <span class="speaker">COMPANION</span>
+          <p>Welcome! What would you like to say in Ekpeye today? You can type it or use the microphone. I will only teach phrases that have been added and checked by a fluent speaker.</p>
+        </article>
+      </div>
+      <div class="composer">
+        <textarea id="thought" rows="2" placeholder="For example: I want to greet my mother..."></textarea>
+        <div class="composer-actions">
+          <button id="micBtn" class="icon-btn" type="button" title="Speak in English" aria-label="Speak in English">🎙️</button>
+          <button id="sendBtn" class="primary" type="button">Send <span>➜</span></button>
+        </div>
+        <small id="voiceStatus" class="hint">Microphone uses your browser's speech recognition when available. English is the input language in this prototype.</small>
+      </div>
+    </section>
+    <section class="two-col">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Phrase notebook</h2><p>Your verified community phrases.</p></div><span class="count" id="phraseCount">0</span></div>
+        <div id="phraseList" class="phrase-list"><p class="empty">No verified phrases yet. Add the first one with help from a fluent speaker.</p></div>
+        <button class="secondary full" id="addPhraseBtn">＋ Add a verified phrase</button>
+      </section>
+      <section class="panel">
+        <h2>Today's learning loop</h2>
+        <ol class="steps">
+          <li><b>Say what you mean</b><span>Use English if you need to.</span></li>
+          <li><b>Learn the Ekpeye expression</b><span>Only use reviewed entries.</span></li>
+          <li><b>Listen and repeat</b><span>Use a native speaker's recording.</span></li>
+          <li><b>Try again tomorrow</b><span>Build confidence through repetition.</span></li>
+        </ol>
+        <div class="note"><b>Accuracy first</b><br>AI-generated translations are not treated as correct until a fluent speaker reviews them.</div>
+      </section>
+    </section>
+    <footer>Built around your family's/community's Ekpeye variety. Your entries stay in this browser in this prototype.</footer>
+  </main>
+  <dialog id="phraseDialog">
+    <form method="dialog" id="phraseForm">
+      <div class="dialog-head"><div><p class="eyebrow">COMMUNITY-VERIFIED CONTENT</p><h2>Add a phrase</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div>
+      <label>English meaning<input id="english" required placeholder="e.g. Good morning"></label>
+      <label>Ekpeye phrase<input id="ekpeye" required placeholder="Enter the phrase exactly as verified"></label>
+      <label>How to use it / context<textarea id="context" rows="2" placeholder="Who says it, when, and any dialect notes"></textarea></label>
+      <label>Search words (comma-separated)<input id="keywords" placeholder="morning, greeting, family"></label>
+      <label>Native-speaker audio URL (optional)<input id="audioUrl" type="url" placeholder="https://..."></label>
+      <label class="check"><input id="reviewed" type="checkbox" required> A fluent speaker from my community has checked this entry.</label>
+      <p class="hint">Do not mark a phrase verified unless a fluent speaker has checked its spelling, meaning, natural usage and pronunciation.</p>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button id="savePhrase" class="primary" value="default">Save phrase</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
